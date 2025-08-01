@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Force Refresh Instructions</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 50px auto; padding: 20px; }
+        .error { background: #fee; border: 1px solid #fcc; padding: 15px; border-radius: 5px; margin: 15px 0; }
+        .success { background: #efe; border: 1px solid #cfc; padding: 15px; border-radius: 5px; margin: 15px 0; }
+        .steps { background: #f0f8ff; border: 1px solid #b3d9ff; padding: 15px; border-radius: 5px; margin: 15px 0; }
+        code { background: #f4f4f4; padding: 2px 5px; border-radius: 3px; }
+    </style>
+</head>
+<body>
+    <h1>🚨 Browser Cache Issue - Force Refresh Required</h1>
+    
+    <div class="error">
+        <strong>Current Problem:</strong><br>
+        Browser is showing old cached email: <code>admin.ajm@example.com</code><br>
+        But code is updated to: <code>admin.ajm.test@gmail.com</code>
+    </div>
+
+    <div class="steps">
+        <h2>🔧 Solution Steps:</h2>
+        <ol>
+            <li><strong>Close ALL browser windows/tabs</strong></li>
+            <li><strong>Open fresh browser window</strong></li>
+            <li><strong>Go to:</strong> <code>http://localhost:3000/test-users</code></li>
+            <li><strong>Press F12 → Console tab</strong></li>
+            <li><strong>Look for debug info:</strong>
+                <pre>🔍 Debug - Current emails: admin.ajm.test@gmail.com, reviewer.ajm.test@gmail.com, author.ajm.test@gmail.com</pre>
+            </li>
+            <li><strong>If still showing old emails, try Hard Refresh:</strong>
+                <ul>
+                    <li><strong>Windows:</strong> Ctrl + Shift + R</li>
+                    <li><strong>Mac:</strong> Cmd + Shift + R</li>
+                </ul>
+            </li>
+        </ol>
+    </div>
+
+    <div class="success">
+        <strong>✅ Success Indicators:</strong><br>
+        • Debug panel shows Gmail emails<br>
+        • Console shows: "Mencoba membuat akun: admin.ajm.test@gmail.com"<br>
+        • No "invalid email" errors
+    </div>
+
+    <h2>🔄 Alternative Methods:</h2>
+    <ul>
+        <li><strong>Incognito/Private Mode:</strong> New private window</li>
+        <li><strong>Different Browser:</strong> Try Chrome, Firefox, or Edge</li>
+        <li><strong>Clear All Data:</strong> Settings → Privacy → Clear browsing data → All time</li>
+    </ul>
+
+    <p><strong>Current Time:</strong> <span id="currentTime"></span></p>
+    
+    <script>
+        document.getElementById('currentTime').textContent = new Date().toISOString();
+    </script>
+</body>
+</html>
